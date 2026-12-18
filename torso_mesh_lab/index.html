@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#121b26">
-<title>Torso Mesh Lab — V16 Anchored Chest Contour</title>
+<title>Torso Mesh Lab — V17 Curvy Silhouette</title>
 <style>
 :root{color-scheme:dark;--bg:#121b26;--panel:#1e2b38;--line:#465765;--text:#f4ede5;--muted:#acbcc7;--accent:#f3c4a8}
 *{box-sizing:border-box}
@@ -45,13 +45,13 @@ footer{color:#9aafbd;font-size:12px;line-height:1.7;margin-top:15px}
 <body>
 <main>
 <header>
-<small>3D HUMAN STUDY / TEST 16</small>
-<h1>Volume, not chest wall.</h1>
-<p>Same base mesh and lower-body controls. V16 concentrates added volume in the breast tissue, especially the lower pole, while protecting the chest attachment.</p>
+<small>3D HUMAN STUDY / TEST 17</small>
+<h1>Curvy silhouette</h1>
+<p>V17 pairs a softer bust contour with a defined waist and fuller hips. Rotate the model to check the silhouette from each side.</p>
 </header>
 <div class="layout">
 <section id="stage" aria-label="Interactive 3D body viewer">
-  <div class="stage-label"><b>BODY MORPH EXPERIMENT / V16</b> · one finger to rotate<br>Pinch to zoom · two fingers to pan</div>
+  <div class="stage-label"><b>BODY MORPH EXPERIMENT / V17</b> · one finger to rotate<br>Pinch to zoom · two fingers to pan</div>
   <div id="status" role="status">Loading 3D model…</div>
 </section>
 <aside>
@@ -64,16 +64,17 @@ footer{color:#9aafbd;font-size:12px;line-height:1.7;margin-top:15px}
 </div>
 <button id="reset">Reset camera</button>
 <h2>Waist · hips · thighs</h2>
-<div class="waist-row"><label for="curve">Connected silhouette</label><output id="curveValue" for="curve">0%</output></div>
-<input id="curve" type="range" min="0" max="100" step="1" value="0" aria-label="Strength of combined waist, hip and thigh body morph">
-<div class="views" style="margin-top:10px;grid-template-columns:repeat(3,minmax(0,1fr))" id="curvePresets">
-  <button data-curve="0" aria-pressed="true">Original</button>
+<div class="waist-row"><label for="curve">Curve strength</label><output id="curveValue" for="curve">72%</output></div>
+<input id="curve" type="range" min="0" max="100" step="1" value="72" aria-label="Strength of combined waist, hip and thigh body morph">
+<div class="views" style="margin-top:10px" id="curvePresets">
+  <button data-curve="0" aria-pressed="false">Original</button>
   <button data-curve="50" aria-pressed="false">Gentle</button>
+  <button data-curve="72" aria-pressed="true">Curvy</button>
   <button data-curve="100" aria-pressed="false">Dramatic</button>
 </div>
 <p class="waist-hint">The waist narrows more at the dramatic end, while keeping the smooth transition into the hips and thighs. Arm vertices remain protected. 0% restores the original lower-body shape.</p>
 <h2>Chest contour comparison</h2>
-<div class="views"><button id="v16" aria-pressed="true">V16 · anchored</button><button id="v15" aria-pressed="false">V15 · sculpted</button><button id="v14" aria-pressed="false">V14 · previous</button></div>
+<div class="views"><button id="v17" aria-pressed="true">V17 · soft</button><button id="v16" aria-pressed="false">V16 · anchored</button><button id="v15" aria-pressed="false">V15 · sculpted</button><button id="v14" aria-pressed="false">V14 · previous</button></div>
 <p class="waist-hint">Switch versions without changing size, shape, camera or lower-body sliders. Try the side and ¾ views.</p>
 <h2>Breast fullness</h2>
 <div class="waist-row"><label for="bust">Bust size</label><output id="bustValue" for="bust">170%</output></div>
@@ -92,7 +93,7 @@ footer{color:#9aafbd;font-size:12px;line-height:1.7;margin-top:15px}
   <button data-shape="70" aria-pressed="true">Natural</button>
   <button data-shape="100" aria-pressed="false">Lower-full</button>
 </div>
-<p class="waist-hint">In V16, the shape control increases lower fullness while minimizing changes at the chest attachment. Compare at Bust 170% or higher.</p>
+<p class="waist-hint">In V17, increase lower fullness to soften the upper slope and lower the fullest part of the curve. Shape takes effect above 100% bust size.</p>
 <h2>MakeHuman · experimental</h2>
 <div class="waist-row"><label for="mhSoft">Softness transfer</label><output id="mhSoftValue" for="mhSoft">0%</output></div>
 <input id="mhSoft" type="range" min="0" max="100" step="1" value="0" disabled aria-label="Experimental transferred MakeHuman breast firmness difference">
@@ -107,7 +108,7 @@ footer{color:#9aafbd;font-size:12px;line-height:1.7;margin-top:15px}
 <label class="toggle"><input id="wire" type="checkbox"> Show polygon wires</label>
 <label class="toggle"><input id="bones" type="checkbox"> Show skeleton</label>
 <div class="meter" id="info">Reading model details…</div>
-<p class="note">All controls edit mesh vertices, not the skeleton. The MakeHuman target is an additional optional experiment; Off isolates the selected V14, V15 or V16 enlargement.</p>
+<p class="note">The sliders move the mesh while keeping the skeleton fixed. Leave MakeHuman off to compare chest contours.</p>
 </aside>
 </div>
 <footer>Model: Female Base Mesh, original CC0 asset. The values shown are mesh dimensions, not tape measurements around the body.</footer>
@@ -137,7 +138,8 @@ const mhInput=document.getElementById("mhSoft");
 const mhValue=document.getElementById("mhSoftValue");
 const mhPresets=[...document.querySelectorAll("[data-mh]")];
 const mhStatus=document.getElementById("mhStatus");
-let contourVersion=16;
+let contourVersion=17;
+const v17Button=document.getElementById("v17");
 const v16Button=document.getElementById("v16"),v15Button=document.getElementById("v15"),v14Button=document.getElementById("v14");
 let renderer,camera,controls,scene,object,skeleton,fitDistance=2.8;
 const mats=new Set();
@@ -149,15 +151,15 @@ const silhouetteControlPoints=[
   [0.43,  0.00],   // unchanged near knees
   [0.49,  0.12],
   [0.60,  0.68],   // rounder outer thighs
-  [0.70,  0.78],
-  [0.79,  0.69],
-  [0.87,  0.62],   // fuller hip, connected to upper thigh
-  [0.92,  0.48],
-  [0.96,  0.15],   // gradual transition from hip into waist
+  [0.70,  0.76],
+  [0.79,  0.77],
+  [0.87,  0.66],   // fuller hip, connected to upper thigh
+  [0.92,  0.39],
+  [0.96, -0.02],   // gradual transition from hip into waist
   [1.005,-0.55],
-  [1.045,-0.92],   // narrowest upper waist influence
-  [1.095,-0.46],
-  [1.16,  0.00]    // unchanged ribcage
+  [1.045,-0.83],   // narrowest upper waist influence
+  [1.085,-0.34],
+  [1.125, 0.00]    // unchanged ribcage
 ];
 function smooth01(x){
   const t=Math.max(0,Math.min(1,x));
@@ -223,6 +225,24 @@ function sculptChestV16(x,y,z,shape){
   const dz=mask*(.032+.018*lower+.022*shape*lower-.014*upper)*(1-.40*shape*upper);
   return [dx,dy,dz];
 }
+// V17 uses a local frame rotated around the ribcage. Both the body and
+// the small inset mesh use identical rest coordinates along their seam.
+function sculptChestV17(x,y,z,shape){
+  const ax=Math.abs(x);
+  const u=.93*(ax-.083)-.37*(z-.153);
+  const v=y-(1.169-.012*shape);
+  const normal=.37*(ax-.083)+.93*(z-.153);
+  const height=v<0 ? .062 : .107-.009*shape;
+  const r2=(u/.084)**2+(v/height)**2;
+  const mound=Math.max(0,1-r2)**2*(1+1.55*r2);
+  const root=smooth01((normal+.085)/.075);
+  const weight=mound*root*smooth01(ax/.046);
+  const dx=Math.sign(x)*weight*(.006+.23*u);
+  const dy=weight*(.33*v-.002-.008*shape);
+  const dz=weight*(.052-.005*shape);
+  return [dx,dy,dz];
+}
+
 const bodyDeformers=[];
 let activeBreastVertices=0;
 let protectedArmVertices=0;
@@ -301,19 +321,21 @@ function setupBodyDeformer(mesh){
   if(bodySurface){
     for(let i=0;i<positions.count;i++){
       const k=3*i,x=original[k],y=original[k+1],ax=Math.abs(x);
-      const curve=silhouetteAt(y);
+      const curve=silhouetteAt(y),z=original[k+2];
       // Keep hands and forearms out of the waist/hip morph.
       const armGuard=1-smooth01((ax-0.215)/0.09);
-      const outerSide=smooth01((ax-0.060)/0.105);
-      // Give the narrow waist a stronger influence nearer the sides,
-      // while retaining the earlier smooth hip/thigh silhouette.
-      const waistSide=smooth01((ax-0.045)/0.065);
-      const surfaceMask=(curve<0?waistSide:outerSide)*armGuard;
-      // Bone weights distinguish the torso from arms that happen
-      // to overlap the same Y coordinate in the A-pose.
-      const mask=armProtection[i]?0:surfaceMask;
-      lateral[i]=curve*mask*Math.max(0,ax-0.048);
-      depth[i]=curve*mask;
+      if(armProtection[i] || !curve)continue;
+      // Use bounded offsets so a wide thigh cannot amplify its own width.
+      // Keep inner thighs fixed and blend the waist across the abdomen.
+      const waist=curve<0;
+      const side=waist?smooth01(ax/.115):smooth01((ax-.046)/.122);
+      lateral[i]=curve*side*armGuard*(waist ? .021 : .045);
+      const rear=1-smooth01((z+.07)/.135);
+      const hip=smooth01((y-.58)/.20)*(1-smooth01((y-.86)/.13));
+      const taper=smooth01((ax-.018)/.080);
+      depth[i]=armGuard*curve*(waist
+        ? .009*(z-.055)/.085
+        : taper*(.013*(z-.052)/.10-.022*rear*hip));
     }
   }
   bodyDeformers.push({geometry,positions,original,lateral,depth,bustDx,bustDy,bustDz,upperPole,lowerPole});
@@ -347,7 +369,12 @@ function applyMorph(){
       const y=original[k+1];
       const shapeProfile=1+shapeFraction*(0.10*lowerPole[i]-0.50*upperPole[i]);
       let dx=bustDx[i],dy=bustDy[i],dz=bustDz[i]*shapeProfile;
-      if(contourVersion===16){
+      if(contourVersion===17){
+        dx=dy=dz=0;
+        if(bustStrength && y>1.09 && y<1.32 && z>.045 && Math.abs(x)<.18){
+          [dx,dy,dz]=sculptChestV17(x,y,z,shapeFraction);
+        }
+      }else if(contourVersion===16){
         [dx,dy,dz]=bustStrength===0?[0,0,0]:sculptChestV16(x,y,z,shapeFraction);
       }else if(contourVersion===15){
         if(bustStrength!==0 && y>1.075 && y<1.35 && Math.abs(x)<.225 && z>.035){
@@ -356,7 +383,7 @@ function applyMorph(){
       }
       arr[k]=x+Math.sign(x)*strength*lateral[i]+bustStrength*dx+(extra?mhStrength*extra[k]:0);
       arr[k+1]=y+bustStrength*dy+(extra?mhStrength*extra[k+1]:0);
-      arr[k+2]=z+0.58*strength*depth[i]*(z-0.050)+bustStrength*dz+(extra?mhStrength*extra[k+2]:0);
+      arr[k+2]=z+strength*depth[i]+bustStrength*dz+(extra?mhStrength*extra[k+2]:0);
     }
     positions.needsUpdate=true;
     geometry.computeVertexNormals();
@@ -366,9 +393,10 @@ function applyMorph(){
 }
 function selectContour(next){
   contourVersion=next;
-  for(const [version,button] of [[16,v16Button],[15,v15Button],[14,v14Button]])button.setAttribute("aria-pressed",String(next===version));
+  for(const [version,button] of [[17,v17Button],[16,v16Button],[15,v15Button],[14,v14Button]])button.setAttribute("aria-pressed",String(next===version));
   requestMorph();
 }
+v17Button.addEventListener("click",()=>selectContour(17));
 v16Button.addEventListener("click",()=>selectContour(16));
 v15Button.addEventListener("click",()=>selectContour(15));
 v14Button.addEventListener("click",()=>selectContour(14));
@@ -496,7 +524,7 @@ try{
     controls.maxDistance=fitDistance*3.3;
     setView("front");
     info.innerHTML="<b>Loaded successfully</b><br>Height: "+size.y.toFixed(2)+" model units<br>Width: "+size.x.toFixed(2)+" model units<br>"+count+" mesh parts · "+skinned+" skinned meshes<br>"+boneCount+" bones<br>Breast vertices: "+activeBreastVertices+" · Arm vertices protected: "+protectedArmVertices;
-    status.textContent=activeBreastVertices>0?"Ready! Compare V16, V15 and V14 at the same settings. Keep MakeHuman Off to isolate the contour.":"Breast weights not found — please tell me what you see.";
+    status.textContent=activeBreastVertices>0?"Ready · Switch contours below to compare.":"Breast weights not found — please tell me what you see.";
     // An optional asset generated by a checked GitHub Actions mesh transfer.
     // Main controls stay usable even if this extra file cannot load.
     fetch("./assets/makehuman_firmness_approx.json")
