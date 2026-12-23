@@ -18,6 +18,7 @@ function draw(){
  renderHead($('reference'),{geometry:r.geometry,features:p.calibration?{[p.calibration.key]:p.calibration.feature}:{},reference:r,guide:p.calibration?.key||k,mode:p.settings.mode,showGuides:p.settings.guides,axis:p.settings.axis,isReference:true});
  renderHead($('character'),{geometry:p.character.geometry,features:p.character.features,reference:r,guide:k,mode:p.settings.mode,showGuides:p.settings.characterGuides,axis:p.settings.characterGuides&&p.settings.axis,selected:k});
  $('clearTest').disabled=!p.calibration;
+ $('tryRefined').hidden=p.activeReference===referenceKey(defaultReference)||!p.references.some(x=>referenceKey(x)===referenceKey(defaultReference));
  const d=$('diagnosis');d.replaceChildren();
  const tested=p.calibration?.feature, key=p.calibration?.key||k, v=tested||f;
  const range=r.guides[key][p.settings.mode];const status=classify(v.y,range);
@@ -58,6 +59,7 @@ function openImport(type){importType=type;$('fileInput').value='';$('fileInput')
 $('fileInput').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>2e6)throw Error('File exceeds 2 MB.');let data=JSON.parse(await file.text());if(importType==='reference'){installReference(p,data);}else{let next=validateProject(data);if(!confirm('Replace the current workspace with this project? Export your current work first if needed.'))return;p=next;}save();refresh();}catch(err){message('Import failed',err.message);}};
 $('export').onclick=()=>{const out=clone(p);out.calibration=null;download('anatomarium-project.json',out);};$('import').onclick=()=>openImport('project');
 $('guides').onchange=e=>{p.settings.guides=e.target.checked;save();draw();};$('charGuides').onchange=e=>{p.settings.characterGuides=e.target.checked;save();draw();};
+$('tryRefined').onclick=()=>{p.activeReference=referenceKey(defaultReference);p.calibration=null;save();refresh();};
 $('clearTest').onclick=()=>{p.calibration=null;refresh();};$('resetHead').onclick=()=>{p.character.geometry=clone(activeRef(p).geometry);save();refresh();};
 for(const mode of ['neutral','expression'])$(mode).onclick=()=>{p.settings.mode=mode;save();refresh();};
 for(const [id,t] of [['featureTab','feature'],['headTab','head'],['refTab','ref']])$(id).onclick=()=>{tab=t;panel();};

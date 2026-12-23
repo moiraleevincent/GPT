@@ -1,5 +1,11 @@
-# Anatomarium — Phase 1
+# Anatomarium — Phase 1.1
 A touch-friendly SVG facial construction studio. No dependencies, no server, no telemetry. Character projects are stored locally in the browser; export JSON backups before clearing browser data. The reference is a provisional artistic model, not an anatomically validated measurement standard.
+
+## Reference models
+- **Neutral study 0.1.0**: original head and original renderer, preserved for reproducibility.
+- **Refined neutral study 0.2.0**: narrower rounded cranium, cheek/temple transition, defined jaw and compact rounded chin; anatomically positioned ears with a subtle helix and inner fold. Original hand-authored SVG curves inspired by two sculpt references; no reference images are distributed.
+- New workspaces open 0.2.0. Saved projects keep their active reference, head shape, features, and guide settings, and acquire the new built-in model automatically. Select **Try refined head** or use the Reference tab to switch only the reference. **Use reference shape** explicitly copies the selected reference's geometry to the character; its separate features stay in place.
+- Reference/character geometry now optionally carries a silhouette key (missing or legacy-v1 = original; refined-v2 = new). This keeps schema 1 imports compatible. Guide values are unchanged and remain provisional.
 
 ## Use
 Open the Pages URL in Safari. The reference is on the left; the separate character is on the right. Pick a layer, add it to the character, adjust its normalized position, scale, rotation, or curve. Test on reference makes a temporary independent copy; edit that copy and optionally apply it back. The diagnostic reports vertical anchor position against either the neutral or expression range. It is not a full shape or anatomical check.
