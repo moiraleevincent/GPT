@@ -1,4 +1,14 @@
+import {eyeLineWidth} from './anatomy.js';
 const fmt = n => Number(n.toFixed(3));
+function fifths(g,y){
+ const step=eyeLineWidth(g)/5;
+ const x=i=>fmt(50+(i-2.5)*step);
+ const ticks=Array.from({length:6},(_,i)=>'M'+x(i)+' -4 V4').join(' ');
+ return `<g class="fifths" transform="translate(0 ${fmt(y)})" fill="none" stroke="#255d56" opacity=".8">
+   <path d="${ticks}" stroke-width=".34" stroke-dasharray=".8 .65"/>
+   <path d="M${x(1)} 4 H${x(2)} M${x(3)} 4 H${x(4)}" stroke-width=".55"/>
+ </g>`;
+}
 export function headPath(g){
   const w=g.width*50,j=g.jaw*w,c=g.chin*w;
   if(g.silhouette==='refined-v2') {
@@ -49,7 +59,7 @@ export function renderHead(svg,{geometry,features,reference,guide,mode,showGuide
  <g transform="translate(0 ${(1-g.height)*50}) scale(1 ${g.height})">
  ${earMarkup(g,id)}
  <path d="${p}" fill="url(#${id}-clay)" stroke="#a7816e" stroke-width=".45"/><path d="${p}" fill="url(#${id}-light)"/>
- ${gr}${axis?'<path d="M50 -3 V104" stroke="#b37c68" stroke-width=".35" stroke-dasharray="2 1.5" opacity=".8"/>':''}
+ ${gr}${showGuides&&["eyes","brows"].includes(guide)?fifths(g,reference.guides.eyes.default):""}${axis?'<path d="M50 -3 V104" stroke="#b37c68" stroke-width=".35" stroke-dasharray="2 1.5" opacity=".8"/>':''}
  ${Object.entries(features).filter(([k,f])=>f.visible).map(([k,f])=>feature(k,f)).join('')}
  </g>`;
 }

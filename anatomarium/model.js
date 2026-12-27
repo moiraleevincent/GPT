@@ -1,7 +1,7 @@
-import {defaultReference, builtInReferences, referenceKey} from './anatomy.js';
+import {eyePairScale, defaultReference, builtInReferences, referenceKey} from './anatomy.js';
 export const clone = x => JSON.parse(JSON.stringify(x));
 export const keys = ['brows','eyes','nose','mouth'];
-export const featureDefaults = Object.fromEntries(keys.map(k => [k,{visible:false,x:50,y:defaultReference.guides[k].default,scale:100,rotation:0,curve:0}]));
+export const featureDefaults = Object.fromEntries(keys.map(k => [k,{visible:false,x:50,y:defaultReference.guides[k].default,scale:['eyes','brows'].includes(k)?eyePairScale(defaultReference.geometry):100,rotation:0,curve:0}]));
 export const fresh = () => ({schema:1, references:clone(builtInReferences), activeReference:referenceKey(defaultReference), character:{name:'Character 001', geometry:clone(defaultReference.geometry), features:clone(featureDefaults)}, settings:{guides:true,characterGuides:false,mode:'neutral',guide:'brows',axis:true}, calibration:null});
 export const activeRef = p => p.references.find(r=>referenceKey(r)===p.activeReference);
 export const classify = (y,range) => y<range[0]?'above':y>range[1]?'below':'within';

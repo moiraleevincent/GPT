@@ -1,4 +1,4 @@
-# Anatomarium — Phase 1.1
+# Anatomarium — Phase 1.2
 A touch-friendly SVG facial construction studio. No dependencies, no server, no telemetry. Character projects are stored locally in the browser; export JSON backups before clearing browser data. The reference is a provisional artistic model, not an anatomically validated measurement standard.
 
 ## Reference models
@@ -23,3 +23,8 @@ Serve this folder over HTTPS or local HTTP (e.g. `python -m http.server 8000`). 
 
 ## Tests
 `node --test tests/model.test.mjs` (Node 22+). Browser smoke testing is a separate deployment check; the local Chromium executable was unavailable at build time.
+
+## Horizontal proportions (1.2)
+Select Eyes or Eyebrows and enable Guides. Six ticks divide the estimated temple span into fifths. The two solid segments mark the eye widths. This is a frontal drawing convention, using 94% of nominal head width for refined and 97% for legacy heads, independent of ear width. It does not measure a custom outline or score anatomy.
+
+New projects start with eyes and brows at 63% scale. Existing layers retain their scale even when resizing the head. **Fit scale to face width** recalculates the selected character layer's scale without moving it. **Reset feature** also recenters and clears rotation and curvature. The guide stays at the reference's default eye height.

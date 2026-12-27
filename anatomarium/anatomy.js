@@ -23,3 +23,9 @@ export const defaultReference = {
 };
 export const builtInReferences = [legacyReference, defaultReference];
 export const referenceKey = r => r.id+'@'+r.version;
+
+// Approximate temple span at the neutral eye line, excluding ears.
+export const eyeLineWidth = g => 100*g.width*(g.silhouette==='refined-v2' ? .94 : .97);
+// The paired eye and brow paths both span 62 units before scaling.
+// In a five-part frontal study they occupy the central three fifths.
+export const eyePairScale = g => Math.round(100*eyeLineWidth(g)*.6/62);

@@ -1,4 +1,4 @@
-import {defaultReference, referenceKey} from './anatomy.js';
+import {eyePairScale, defaultReference, referenceKey} from './anatomy.js';
 import {fresh,clone,activeRef,keys,classify,validateProject,installReference,setRange,testCopy} from './model.js';
 import {renderHead} from './svg.js';
 const $=id=>document.getElementById(id), storageKey='anatomarium.project.v1';
@@ -37,7 +37,14 @@ function panel(){
  $('featureTitle').textContent=r.guides[k].label;$('toggleFeature').textContent=f.visible?'Hide layer':'Add to character';$('toggleFeature').onclick=()=>{f.visible=!f.visible;save();refresh();};
  for(const id of ['x','y','scale','rotation','curve'])bindRange(id,v=>{f[id]=v;},id==='rotation'?'°':id==='curve'?'':'%');
  $('test').onclick=()=>{testCopy(p,k);refresh();};
- $('resetFeature').onclick=()=>{Object.assign(f,{x:50,y:r.guides[k].default,scale:100,rotation:0,curve:0});save();refresh();};
+ $('resetFeature').onclick=()=>{Object.assign(f,{x:50,y:r.guides[k].default,scale:['eyes','brows'].includes(k)?eyePairScale(p.character.geometry):100,rotation:0,curve:0});save();refresh();};
+ if(k==='eyes'||k==='brows'){
+   const fit=textNode('button','Fit scale to face width');
+   fit.className='smallbtn';
+   fit.onclick=()=>{f.scale=eyePairScale(p.character.geometry);save();refresh();};
+   el.insertBefore(fit,$('testControls'));
+   el.insertBefore(textNode('p','With Guides on, the middle three fifths mark the span of both eyes and the gap between them. Fit changes only this layer’s scale.'),$('testControls'));
+ }
  if(p.calibration){let c=p.calibration.feature;const t=$('testControls');t.innerHTML='<hr><h3>Reference test</h3><p class="hint">This temporary copy is independent of the character.</p>'+rangeHTML('testY','Test vertical position',0,100,c.y)+rangeHTML('testX','Test horizontal position',0,100,c.x)+rangeHTML('testScale','Test scale',30,160,c.scale)+rangeHTML('testRotation','Test rotation',-45,45,c.rotation,1,'°')+rangeHTML('testCurve','Test curvature',-10,10,c.curve,1,'')+'<button id="applyTest" class="smallbtn">Apply tested feature to character</button>';
  for(const [id,key,s] of [['testY','y','%'],['testX','x','%'],['testScale','scale','%'],['testRotation','rotation','°'],['testCurve','curve','']])bindRange(id,v=>c[key]=v,s);
  $('applyTest').onclick=()=>{p.character.features[p.calibration.key]=clone(c);p.settings.guide=p.calibration.key;p.calibration=null;save();refresh();};}
