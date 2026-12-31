@@ -35,6 +35,7 @@ on:
       - "moongarden/**"
       - "rose-below/**"
       - "stillwater-blue/**"
+      - "rue-des-lanternes/**"
       - "character_lab/output/star_keeper.mp4"
       - "character_lab/output/poster.png"
       - ".github/workflows/blender-pages.yml"
@@ -117,6 +118,8 @@ jobs:
           cp body_leg_lab/index.html site/body_leg_lab/index.html
           mkdir -p site/body_arm_lab
           cp body_arm_lab/index.html site/body_arm_lab/index.html
+          mkdir -p site/rue-des-lanternes
+          cp rue-des-lanternes/index.html site/rue-des-lanternes/index.html
           # Publish the original aquariums alongside the A4 blue-light experiment.
           for aquarium in stillwater moongarden rose-below stillwater-blue; do
             if [ -d "$aquarium" ]; then cp -R "$aquarium" "site/$aquarium"; fi
